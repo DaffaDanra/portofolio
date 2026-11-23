@@ -287,6 +287,45 @@
             background: var(--accent);
             border-color: var(--accent);
         }
+
+        /* Product Design Gallery */
+        .product-gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 12px;
+            background: rgba(15, 23, 42, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .product-gallery-item:hover {
+            border-color: var(--accent);
+            transform: translateY(-4px);
+            box-shadow: 0 10px 25px rgba(56, 189, 248, 0.25);
+        }
+
+        .product-gallery-item img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.4s ease;
+        }
+
+        .product-gallery-item:hover img {
+            transform: scale(1.08);
+        }
+
+        .product-gallery-label {
+            padding: 8px 12px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            text-align: center;
+            color: var(--text-white);
+            background: rgba(15, 23, 42, 0.9);
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            letter-spacing: 0.5px;
+        }
        
         .btn-cv {
             background-color: var(--accent);
@@ -437,11 +476,11 @@
                         <div>
                             <i class="fas fa-palette skill-icon"></i>
                             <h5>Creative</h5>
-                            <p class="small text-muted mb-0">Video editing (CapCut / Premiere) & desain grafis di Canva.</p>
+                            <p class="small text-muted mb-0">Video editing & Desain Produk.</p>
                         </div>
                         <div>
                             <span class="skill-btn">
-                                <i class="fas fa-folder-open"></i> Lihat Karya & Desain <i class="fas fa-arrow-right"></i>
+                                <i class="fas fa-folder-open"></i> Lihat Karya <i class="fas fa-arrow-right"></i>
                             </span>
                         </div>
                     </div>
@@ -709,9 +748,9 @@
                 <div class="modal-header border-bottom border-secondary border-opacity-25 pb-3">
                     <div>
                         <h4 class="modal-title text-accent fw-bold mb-1">
-                            <i class="fas fa-palette me-2"></i> Creative, Video & Design
+                            <i class="fas fa-palette me-2"></i> Creative & Video Edits
                         </h4>
-                        <small class="text-muted">Koleksi editan video (TikTok), project editing, dan desain grafis Canva</small>
+                        <small class="text-muted">Koleksi editan video, project editing, dan desain produk</small>
                     </div>
                     <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
@@ -777,52 +816,60 @@
                         </div>
                     </div>
 
-                    <!-- Portofolio Desain Grafis Canva -->
+                    <!-- Product Design Showcase -->
                     <div class="project-section-title mt-4">
-                        <i class="fas fa-palette text-accent"></i> Desain Grafis Canva
+                        <i class="fas fa-cube text-accent"></i> Product Design
                     </div>
 
-                    <!-- Showcase Card Canva -->
-                    <div class="project-box border border-info border-opacity-25" style="background: rgba(56, 189, 248, 0.05);">
+                    <div class="project-box">
                         <div class="d-flex justify-content-between align-items-center mb-2 flex-wrap gap-2">
                             <div>
-                                <h5 class="m-0 text-white fw-bold">
-                                    <i class="fas fa-paint-brush text-accent me-2"></i>Karya & Desain Canva
-                                </h5>
-                                <small class="text-accent">Poster, Banner & Konten Visual</small>
+                                <h5 class="m-0 text-white fw-bold">Desain Produk</h5>
+                                <small class="text-muted">Koleksi karya desain produk visual</small>
                             </div>
-                            <span class="badge bg-info bg-opacity-25 text-info border border-info">Graphic Design</span>
+                            <span class="badge bg-info bg-opacity-25 text-info border border-info">Galeri Desain</span>
                         </div>
                         <p class="text-muted small mb-3">
-                            Kumpulan hasil desain yang biasa aku buat menggunakan Canva—mulai dari poster kegiatan, banner, thumbnail/cover video, feed media sosial, sampai slide presentasi tugas sekolah.
+                            Kumpulan hasil karya desain produk yang pernah aku buat:
                         </p>
-                        <div class="mb-3">
-                            <span class="badge-tech"><i class="fas fa-image me-1"></i> Poster & Banner</span>
-                            <span class="badge-tech"><i class="fas fa-mobile-alt me-1"></i> Feed Sosmed</span>
-                            <span class="badge-tech"><i class="fas fa-play-circle me-1"></i> Thumbnail</span>
-                            <span class="badge-tech"><i class="fas fa-desktop me-1"></i> Slide Presentasi</span>
-                        </div>
-                        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
-                            <span class="text-muted small">Tautan Desain / Portofolio:</span>
-                            <!-- Link portofolio / file Canva (Bisa kamu isi link Canva publik atau link Google Drive file desainmu) -->
-                            <a href="https://www.canva.com" target="_blank" class="btn-project-link">
-                                <i class="fas fa-external-link-alt"></i> Buka Link Canva <i class="fas fa-arrow-right ms-1"></i>
-                            </a>
+
+                        <!-- Galeri Gambar Desain Produk (Mirip Galeri Graduation) -->
+                        <div class="row g-3">
+                            <!-- TIPS: Ganti src gambar di bawah dengan file desain produk kamu di folder assets/image/ -->
+                            <div class="col-6 col-md-4">
+                                <div class="product-gallery-item">
+                                    <img src="assets/image/komi.jpg" alt="Desain Produk 1">
+                                    <div class="product-gallery-label">Desain Produk 1</div>
+                                </div>
+                            </div>
+                            <div class="col-6 col-md-4">
+                                <div class="product-gallery-item">
+                                    <img src="assets/image/iya.png" alt="Desain Produk 2">
+                                    <div class="product-gallery-label">Desain Produk 2</div>
+                                </div>
+                            </div>
+                            <div class="col-6 col-md-4">
+                                <div class="product-gallery-item">
+                                    <img src="assets/image/photo.png" alt="Desain Produk 3">
+                                    <div class="product-gallery-label">Desain Produk 3</div>
+                                </div>
+                            </div>
+                            <!-- Tambah foto desain produk lainnya tinggal copy-paste blok col-6 col-md-4 di atas -->
                         </div>
                     </div>
 
                     <!-- Tools yang Biasa Dipake -->
                     <div class="project-box">
                         <div class="d-flex justify-content-between align-items-center mb-2 flex-wrap gap-2">
-                            <h5 class="m-0 text-white fw-bold">Software & Tools Andalan</h5>
-                            <span class="badge bg-secondary bg-opacity-25 text-muted border border-secondary">Creative Tools</span>
+                            <h5 class="m-0 text-white fw-bold">Tools Andalan</h5>
+                            <span class="badge bg-secondary bg-opacity-25 text-muted border border-secondary">Software</span>
                         </div>
-                        <p class="text-muted small mb-3">
-                            Aplikasi yang biasa aku pakai untuk pembuatan konten visual, desain grafis, dan video editing:
+                        <p class="text-muted small mb-2">
+                            Aplikasi yang biasa aku pakai untuk video editing dan desain produk:
                         </p>
                         <div class="d-flex flex-wrap gap-2">
-                            <span class="badge-tech"><i class="fas fa-palette text-accent me-1"></i> Canva (Desain Grafis & Poster)</span>
-                            <span class="badge-tech"><i class="fas fa-cut text-accent me-1"></i> CapCut PC (Video Editing & Beat Sync)</span>
+                            <span class="badge-tech"><i class="fas fa-cube text-accent me-1"></i> Canva (Desain Produk)</span>
+                            <span class="badge-tech"><i class="fas fa-cut text-accent me-1"></i> CapCut PC (Video Editing)</span>
                             <span class="badge-tech"><i class="fas fa-film text-accent me-1"></i> Premiere Pro (Advanced Editing)</span>
                         </div>
                     </div>
