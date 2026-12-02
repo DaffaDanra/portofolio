@@ -1,896 +1,305 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id" data-theme="dark">
 <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>My website</title>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Vampiro+One&display=swap" rel="stylesheet">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
-    <style>
-        :root {
-            --bg-main: #0f172a;
-            --bg-lighter: #1e293b;
-            --accent: #38bdf8;
-            --text-white: #f8fafc;
-            --text-muted: #94a3b8;
-        }
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>M Daffa Danra Putra | Network Engineering &amp; IT</title>
+<meta name="description" content="Portofolio M Daffa Danra Putra, lulusan SMKN 1 Cianjur (TJKT): jaringan, hardware, sistem, dan kreatif.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Vampiro+One&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+:root{--bg:#0c0c0e;--bg2:#141418;--cd:rgba(255,255,255,.05);--ln:rgba(255,255,255,.1);--tx:#f5f5f7;--mu:#a1a1aa;--ac:#ff8a1f}
+[data-theme=light]{--bg:#fbf6f0;--bg2:#fff;--cd:rgba(255,255,255,.75);--ln:rgba(0,0,0,.09);--tx:#1a1410;--mu:#6b625a;--ac:#f26a00}
+body{background:var(--bg);color:var(--tx);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:hidden;transition:background .4s,color .4s}
+section{padding:96px 0}
+.w{width:min(1100px,92%);margin:auto}
+nav{position:fixed;top:0;left:0;right:0;z-index:50;backdrop-filter:blur(14px);background:color-mix(in srgb,var(--bg) 80%,transparent);border-bottom:1px solid var(--ln)}
+nav .w{display:flex;align-items:center;gap:20px;height:64px}
+.br{font:28px 'Vampiro One',cursive;color:var(--ac);text-decoration:none;margin-right:auto}
+.nl{color:var(--mu);text-decoration:none;font-size:.9rem;transition:color .25s,transform .2s}.nl:hover{color:var(--ac)}.nl:active{transform:scale(.94)}
+.ib{background:var(--cd);border:1px solid var(--ln);color:var(--tx);width:38px;height:38px;border-radius:50%;cursor:pointer;display:grid;place-items:center;transition:transform .25s cubic-bezier(.34,1.56,.64,1),border-color .25s,color .25s}
+.ib:hover{border-color:var(--ac);color:var(--ac)}
+.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .45s cubic-bezier(.34,1.56,.64,1)}
+[data-theme=dark] .mo,[data-theme=light] .su{display:none}
+#th.spin .i{transform:rotate(360deg) scale(1.2)}
+.btn{display:inline-flex;gap:8px;align-items:center;padding:12px 24px;border-radius:99px;font:600 .95rem Inter,system-ui,sans-serif;text-decoration:none;border:1px solid var(--ac);background:var(--ac);color:#fff;cursor:pointer;transition:transform .25s cubic-bezier(.34,1.56,.64,1),box-shadow .3s}
+.btn.g{background:none;color:var(--tx);border-color:var(--ln)}
+.btn:hover{transform:translateY(-3px);box-shadow:0 10px 30px rgba(255,138,31,.35)}
+.btn:hover .i{transform:translateX(3px)}
+#home{min-height:100vh;display:flex;align-items:center;padding-top:110px;background:radial-gradient(circle at 80% 20%,rgba(255,138,31,.25),transparent 50%),radial-gradient(circle at 10% 90%,rgba(255,138,31,.12),transparent 45%)}
+.hg,.ab{display:grid;gap:48px;align-items:center}
+.hg{grid-template-columns:1.3fr 1fr}.ab{grid-template-columns:1.2fr 1fr}
+.chip{display:inline-block;border:1px solid var(--ln);background:var(--cd);padding:6px 14px;border-radius:99px;font-size:.8rem;color:var(--mu);margin-bottom:20px}
+h1{font-size:clamp(2.6rem,7vw,5.2rem);line-height:1;letter-spacing:-.03em;font-weight:800}
+.rl{color:var(--ac);font-weight:600;letter-spacing:.12em;text-transform:uppercase;margin:18px 0 12px;font-size:.95rem}
+.hp{color:var(--mu);max-width:520px;margin-bottom:28px}
+.ph{border-radius:32px;overflow:hidden;border:1px solid var(--ln);box-shadow:0 0 80px rgba(255,138,31,.25);aspect-ratio:4/5}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.ey{color:var(--ac);font-size:.8rem;font-weight:600;letter-spacing:.15em;text-transform:uppercase}
+h2{font-size:clamp(1.8rem,4vw,2.8rem);letter-spacing:-.02em;margin:6px 0 28px}
+.c{background:var(--cd);border:1px solid var(--ln);border-radius:20px;backdrop-filter:blur(8px)}
+.ed{display:flex;justify-content:space-between;gap:12px;padding:12px 16px;margin-top:10px;border-left:3px solid var(--ac);font-size:.9rem}.ed span:last-child{color:var(--mu)}
+.st{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:24px 0}.st div{padding:16px}.st b{display:block;font-size:2rem;color:var(--ac);line-height:1.1}.st small{color:var(--mu);font-size:.78rem}
+.sk{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.sc{padding:28px 22px;cursor:pointer;transition:transform .25s cubic-bezier(.34,1.56,.64,1),border-color .3s,box-shadow .3s;text-align:left;color:inherit;font:inherit}.sc:hover{transform:translateY(-8px);border-color:var(--ac);box-shadow:0 12px 30px rgba(255,138,31,.15)}
+.sc .i{width:38px;height:38px;color:var(--ac);margin-bottom:14px}.sc h3{font-size:1.1rem}.sc p{color:var(--mu);font-size:.85rem;margin:6px 0 16px}.sc em{color:var(--ac);font-style:normal;font-size:.85rem;font-weight:600;display:inline-block;transition:transform .25s}.sc:hover em{transform:translateX(4px)}
+.tl{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}.tl span{padding:8px 16px;border-radius:99px;font-size:.85rem;color:var(--mu)}
+.gr{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+.t{position:relative;aspect-ratio:4/5;overflow:hidden;cursor:pointer;display:block;width:100%;text-decoration:none;color:inherit;padding:0;font:inherit;text-align:left;transition:transform .25s cubic-bezier(.34,1.56,.64,1),border-color .3s}
+.t img{width:100%;height:100%;object-fit:cover;transition:.5s;display:block}.t.pk img{object-fit:contain;background:#fff}.t:hover img{transform:scale(1.06)}
+.cp{position:absolute;inset:auto 0 0;padding:40px 16px 14px;background:linear-gradient(transparent,rgba(0,0,0,.8));color:#fff;font-weight:600;font-size:.9rem}.cp small,.tt small{display:block;font-weight:400;opacity:.8}
+.tt{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:8px;text-align:center;padding:20px;background:linear-gradient(145deg,rgba(255,138,31,.2),var(--cd))}.tt .i{width:36px;height:36px;color:var(--ac)}
+details{padding:16px 20px;margin-bottom:10px;transition:border-color .25s}details[open]{border-color:var(--ac)}summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between;align-items:center}summary::-webkit-details-marker{display:none}summary:after{content:'+';color:var(--ac);font-size:1.2rem;transition:transform .25s}details[open] summary:after{transform:rotate(45deg)}details[open] p{animation:faqIn .3s ease both}details p{color:var(--mu);margin-top:10px;font-size:.92rem}
+footer{text-align:center;border-top:1px solid var(--ln)}.so{display:flex;justify-content:center;gap:14px;margin:28px 0}.so a{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;color:var(--tx);border:1px solid var(--ln);transition:transform .25s cubic-bezier(.34,1.56,.64,1),color .3s,border-color .3s}.so a:hover{color:var(--ac);border-color:var(--ac);transform:scale(1.1)}
+footer small{color:var(--mu)}
+dialog{border:1px solid var(--ac);border-radius:20px;background:var(--bg2);color:var(--tx);width:min(720px,94vw);max-height:88vh;padding:0;margin:auto}dialog::backdrop{background:rgba(0,0,0,.72);backdrop-filter:blur(4px)}
+dialog[open]{animation:popIn .32s cubic-bezier(.22,1,.36,1) both}dialog[open]::backdrop{animation:fadeIn .25s ease both}
+.mh{display:flex;justify-content:space-between;align-items:center;padding:18px 24px;border-bottom:1px solid var(--ln);position:sticky;top:0;background:var(--bg2);z-index:2}
+#mb{padding:20px 24px}.pb{padding:16px;margin-bottom:12px;animation:up .4s ease both}.pb:nth-child(2){animation-delay:.06s}.pb:nth-child(3){animation-delay:.12s}.pb h4{font-size:1rem}.pb p{color:var(--mu);font-size:.85rem;margin:6px 0}.pb small{color:var(--ac)}
+.bar{height:6px;background:var(--ln);border-radius:9px;overflow:hidden;margin-top:8px}.bar i{display:block;height:100%;width:60%;background:#22c55e;animation:barGrow .8s ease .15s both}
+#mb img{width:100%;border-radius:12px;animation:up .35s ease both}.mg{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px;margin-bottom:14px}
+#iv{position:fixed;inset:0;z-index:100;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:radial-gradient(circle at 50% 40%,#fff3e6,#ffd2a1);color:#2a1d12;padding:24px}.intro #iv{display:flex}
+#iv .s{font-size:clamp(1.8rem,5vw,3rem);font-weight:600;animation:up .8s both;line-height:1.25}#iv b{color:#f26a00}
+#sk{position:absolute;top:20px;right:20px;background:none;border:1px solid #2a1d12;color:#2a1d12;border-radius:99px;padding:6px 16px;cursor:pointer;overflow:hidden;transition:transform .2s}
+.orb{position:relative;width:240px;height:240px;animation:up .8s both}.orb:before{content:'';position:absolute;inset:0;border:1px dashed #f26a00;border-radius:50%}
+.orb i{position:absolute;left:50%;top:-7px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:#f26a00;transform-origin:50% 127px;animation:sp 4s linear infinite}
+.orb i:nth-child(2){animation-duration:6s;animation-delay:-2s}.orb i:nth-child(3){animation-duration:9s;animation-delay:-5s}
+.orb span{position:absolute;inset:78px;border-radius:50%;background:#f26a00;color:#fff;display:grid;place-items:center;font-weight:600}
+.av{width:150px;height:150px;border-radius:50%;object-fit:cover;border:4px solid #f26a00;margin-bottom:16px;animation:up .8s both}
+@keyframes up{from{opacity:0;transform:translateY(20px)}}@keyframes sp{to{transform:rotate(360deg)}}
+@keyframes popIn{from{opacity:0;transform:scale(.9) translateY(16px)}}@keyframes fadeIn{from{opacity:0}}
+@keyframes faqIn{from{opacity:0;transform:translateY(-6px)}}@keyframes barGrow{from{width:0}}
+.js .rv{opacity:0;transform:translateY(28px);transition:.8s}.js .rv.in{opacity:1;transform:none}
+@media(max-width:800px){.hg,.ab{grid-template-columns:1fr}.ph{max-width:320px}.nl{display:none}section{padding:72px 0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.nl{position:relative}.nl:after{content:'';position:absolute;left:0;right:0;bottom:-4px;height:2px;background:var(--ac);transform:scaleX(0);transform-origin:left;transition:.3s}.nl:hover:after,.nl.act:after{transform:scaleX(1)}.nl.act{color:var(--ac)}
+.sl{animation:sl .55s cubic-bezier(.22,1,.36,1) both}@keyframes sl{from{opacity:0;transform:translateX(90px)}}
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+::view-transition-new(root){z-index:999}
+.t.ce{aspect-ratio:4/3}.t.ce img{object-fit:contain;background:#fff}.t.ce.cs{display:grid;place-items:center;cursor:default;border-style:dashed;color:var(--mu);font-weight:600;font-size:.85rem;letter-spacing:.1em;text-transform:uppercase}.t.ce.cs:active{transform:none!important}
 
-        body {
-            background-color: var(--bg-main);
-            color: var(--text-white);
-            font-family: 'Poppins', sans-serif;
-            scroll-behavior: smooth;
-            margin: 0;
-            overflow-x: hidden;
-        }
+/* Click Ripple & Tactile Button Animation */
+.btn,.ib,.sc,.t,.so a,#sk{position:relative;overflow:hidden}
+.btn:active,.ib:active,.sc:active,.t:active,.so a:active,#sk:active{transform:scale(.94)!important}
+.rp{position:absolute;border-radius:50%;background:rgba(255,255,255,.45);transform:scale(0);animation:rip .55s ease-out forwards;pointer-events:none;z-index:5}
+.sc .rp,.ib .rp,.btn.g .rp,.so a .rp{background:rgba(255,138,31,.35)}
+@keyframes rip{to{transform:scale(4);opacity:0}}
 
-        .navbar-custom {
-            background: rgba(15, 23, 42, 0.9);
-            backdrop-filter: blur(10px);
-            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-        }
-
-        .navbar-brand.initial {
-            font-family: 'Vampiro One', cursive;
-            color: var(--accent) !important;
-            font-size: 1.8rem;
-        }
-
-        .hero-section {
-            padding: 160px 0 100px;
-            background: radial-gradient(circle at top, #1e293b 0%, #0f172a 100%);
-            text-align: center;
-        }
-
-        .profile-img {
-            width: 180px;
-            height: 180px;
-            border-radius: 50%;
-            border: 4px solid var(--accent);
-            padding: 5px;
-            object-fit: cover;
-            margin-bottom: 25px;
-            box-shadow: 0 0 20px rgba(56, 189, 248, 0.2);
-        }
-
-        .section-padding { padding: 100px 0; }
-        .bg-dark-lighter { background-color: var(--bg-lighter); }
-        .section-title { color: var(--accent); font-weight: 700; margin-bottom: 40px; }
-
-        .edu-item {
-            background: rgba(255, 255, 255, 0.05);
-            padding: 15px;
-            border-radius: 12px;
-            margin-bottom: 12px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            border-left: 4px solid var(--accent);
-        }
-
-        /* Graduation Card */
-        .grad-card {
-            background: var(--bg-main);
-            border-radius: 20px;
-            overflow: hidden;
-            border: 2px solid var(--accent);
-            transition: 0.3s;
-            position: relative;
-        }
-
-        .grad-img-container {
-            height: 350px;
-            overflow: hidden;
-            position: relative;
-            cursor: pointer;
-        }
-
-        .grad-img-container img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            transition: 0.5s;
-        }
-
-        .grad-overlay {
-            position: absolute;
-            top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(56, 189, 248, 0.4);
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            opacity: 0;
-            transition: 0.3s;
-        }
-
-        .grad-img-container:hover .grad-overlay { opacity: 1; }
-
-        .skill-card {
-            background: var(--bg-lighter);
-            padding: 35px 20px 25px;
-            border-radius: 20px;
-            text-align: center;
-            border: 1px solid rgba(255,255,255,0.1);
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-            height: 100%;
-            cursor: pointer;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .skill-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 3px;
-            background: linear-gradient(90deg, transparent, var(--accent), transparent);
-            opacity: 0;
-            transition: opacity 0.3s ease;
-        }
-
-        .skill-card:hover {
-            transform: translateY(-8px);
-            border-color: var(--accent);
-            background: rgba(56, 189, 248, 0.06);
-            box-shadow: 0 12px 30px rgba(56, 189, 248, 0.15);
-        }
-
-        .skill-card:hover::before {
-            opacity: 1;
-        }
-
-        .skill-icon {
-            font-size: 3rem;
-            color: var(--accent);
-            margin-bottom: 20px;
-            transition: transform 0.3s ease;
-        }
-
-        .skill-card:hover .skill-icon {
-            transform: scale(1.12);
-        }
-
-        .skill-btn {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            font-size: 0.85rem;
-            font-weight: 600;
-            color: var(--accent);
-            background: rgba(56, 189, 248, 0.1);
-            border: 1px solid rgba(56, 189, 248, 0.25);
-            padding: 8px 18px;
-            border-radius: 50px;
-            transition: all 0.3s ease;
-            margin-top: 20px;
-        }
-
-        .skill-card:hover .skill-btn {
-            background: var(--accent);
-            color: var(--bg-main);
-            box-shadow: 0 0 15px rgba(56, 189, 248, 0.4);
-            transform: translateY(-2px);
-        }
-
-        /* Modal Project Detail Styling */
-        .project-modal .modal-content {
-            background-color: var(--bg-lighter);
-            border: 2px solid var(--accent);
-            border-radius: 20px;
-            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.6);
-        }
-
-        .project-section-title {
-            font-size: 0.95rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 1.5px;
-            color: var(--accent);
-            margin-bottom: 15px;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .project-box {
-            background: rgba(15, 23, 42, 0.7);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            border-radius: 14px;
-            padding: 20px;
-            margin-bottom: 16px;
-            transition: all 0.25s ease;
-        }
-
-        .project-box:hover {
-            border-color: rgba(56, 189, 248, 0.4);
-            background: rgba(15, 23, 42, 0.95);
-        }
-
-        .project-box.in-progress {
-            border: 1px solid rgba(34, 197, 94, 0.4);
-            background: rgba(34, 197, 94, 0.05);
-        }
-
-        .pulse-dot {
-            width: 10px;
-            height: 10px;
-            background-color: #22c55e;
-            border-radius: 50%;
-            display: inline-block;
-            box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7);
-            animation: pulseGreen 2s infinite;
-        }
-
-        @keyframes pulseGreen {
-            0% {
-                transform: scale(0.95);
-                box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7);
-            }
-            70% {
-                transform: scale(1);
-                box-shadow: 0 0 0 8px rgba(34, 197, 94, 0);
-            }
-            100% {
-                transform: scale(0.95);
-                box-shadow: 0 0 0 0 rgba(34, 197, 94, 0);
-            }
-        }
-
-        .badge-tech {
-            background: rgba(255, 255, 255, 0.06);
-            color: #cbd5e1;
-            border: 1px solid rgba(255, 255, 255, 0.15);
-            font-size: 0.75rem;
-            padding: 4px 10px;
-            border-radius: 20px;
-            margin-right: 4px;
-            margin-bottom: 4px;
-            display: inline-block;
-        }
-
-        .progress-custom {
-            height: 6px;
-            background-color: rgba(255, 255, 255, 0.1);
-            border-radius: 10px;
-            overflow: hidden;
-        }
-        
-        .progress-custom .progress-bar {
-            background-color: #22c55e;
-        }
-
-        .btn-project-link {
-            font-size: 0.8rem;
-            color: var(--accent);
-            text-decoration: none;
-            padding: 5px 12px;
-            border-radius: 20px;
-            border: 1px solid rgba(56, 189, 248, 0.3);
-            background: rgba(56, 189, 248, 0.05);
-            transition: all 0.2s ease;
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-        }
-
-        .btn-project-link:hover {
-            color: #fff;
-            background: var(--accent);
-            border-color: var(--accent);
-        }
-
-        /* Product Design Gallery */
-        .product-gallery-item {
-            position: relative;
-            overflow: hidden;
-            border-radius: 14px;
-            background: #ffffff;
-            border: 1px solid rgba(255, 255, 255, 0.15);
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            height: 100%;
-        }
-
-        .product-gallery-item:hover {
-            border-color: var(--accent);
-            transform: translateY(-5px);
-            box-shadow: 0 12px 28px rgba(56, 189, 248, 0.3);
-        }
-
-        .product-gallery-item img {
-            width: 100%;
-            height: auto;
-            max-height: 260px;
-            object-fit: contain;
-            display: block;
-            padding: 8px;
-            transition: transform 0.3s ease;
-        }
-
-        .product-gallery-item:hover img {
-            transform: scale(1.04);
-        }
-
-        .product-gallery-label {
-            padding: 8px 10px;
-            text-align: center;
-            background: #0f172a;
-            border-top: 1px solid rgba(255, 255, 255, 0.1);
-        }
-       
-        .btn-cv {
-            background-color: var(--accent);
-            color: var(--bg-main);
-            font-weight: 700;
-            padding: 12px 30px;
-            border-radius: 50px;
-            transition: 0.3s;
-            text-decoration: none;
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .btn-cv:hover {
-            background-color: var(--text-white);
-            transform: translateY(-3px);
-        }
-
-        .sosmed-link {
-            font-size: 2rem;
-            color: var(--text-white);
-            margin: 0 15px;
-            transition: 0.3s;
-        }
-
-        .sosmed-link:hover { color: var(--accent); transform: scale(1.2); }
-
-        .modal-content {
-            background-color: var(--bg-lighter);
-            border: 2px solid var(--accent);
-        }
-    </style>
+/* Graduation Photo Slider */
+.gcard{padding:0;position:relative}
+.gtrack{display:flex;width:100%;height:100%;transition:transform .65s cubic-bezier(.22,1,.36,1)}
+.gtrack img{flex:0 0 100%;width:100%;height:100%;object-fit:cover;display:block}
+.gcard:hover .gtrack img{transform:none}
+.gnav{position:absolute;top:50%;transform:translateY(-50%);z-index:4;width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(0,0,0,.45);backdrop-filter:blur(6px);color:#fff;cursor:pointer;display:grid;place-items:center;font-size:1.1rem;opacity:0;transition:.25s}
+.gcard:hover .gnav,.msw:hover .gnav{opacity:1}
+.gnav:hover{background:var(--ac);border-color:var(--ac)}
+.gnav.prev{left:10px}.gnav.next{right:10px}
+.gdots{position:absolute;top:14px;right:14px;z-index:4;display:flex;gap:5px;padding:5px 8px;border-radius:99px;background:rgba(0,0,0,.45);backdrop-filter:blur(6px)}
+.gdots i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.4);transition:.3s;cursor:pointer}
+.gdots i.on{width:18px;border-radius:99px;background:var(--ac)}
+.msw{position:relative;overflow:hidden;border-radius:14px;margin-bottom:12px;aspect-ratio:4/3;background:var(--bg)}
+.msw .gnav{opacity:1}
+.mth{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:12px}
+.mth img{width:68px;height:52px;object-fit:cover;border-radius:8px;cursor:pointer;opacity:.5;border:2px solid transparent;transition:.25s;flex:0 0 auto;animation:none}
+.mth img.on,.mth img:hover{opacity:1;border-color:var(--ac)}
+</style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+<symbol id="i-dl" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></symbol>
+<symbol id="i-ig" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></symbol>
+<symbol id="i-tt" viewBox="0 0 24 24"><path d="M14 3v11.5a3.5 3.5 0 11-3.5-3.5M14 3c.4 2.6 2 4.2 5 4.5"/></symbol>
+<symbol id="i-gh" viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.9a3.4 3.4 0 00-.9-2.6c3.1-.3 6.4-1.5 6.4-7a5.4 5.4 0 00-1.5-3.7 5 5 0 00-.1-3.7s-1.2-.3-3.9 1.5a13.4 13.4 0 00-7 0C6.3 2.1 5.1 2.4 5.1 2.4a5 5 0 00-.1 3.7A5.4 5.4 0 003.5 9.8c0 5.4 3.3 6.6 6.4 7a3.4 3.4 0 00-.9 2.6V22"/></symbol>
+<symbol id="i-net" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="5" rx="1"/><rect x="3" y="16" width="6" height="5" rx="1"/><rect x="15" y="16" width="6" height="5" rx="1"/><path d="M12 8v4M6 16v-4h12v4"/></symbol>
+<symbol id="i-hw" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></symbol>
+<symbol id="i-sv" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="6" rx="1"/><rect x="3" y="14" width="18" height="6" rx="1"/><path d="M7 7h.01M7 17h.01"/></symbol>
+<symbol id="i-pl" viewBox="0 0 24 24"><path d="M12 3a9 9 0 100 18c1.7 0 2-1.2 1.2-2.2-.8-1-.2-2.3 1.1-2.3H17a4 4 0 004-4A9 9 0 0012 3z"/><path d="M7.5 11h.01M10 7.5h.01M14 7.5h.01"/></symbol>
+</defs></svg>
 
-    <nav class="navbar navbar-expand-lg navbar-dark navbar-custom fixed-top">
-        <div class="container">
-            <a class="navbar-brand initial" href="#">Shiyou</a>
-            <div class="ms-auto d-flex">
-                <a class="nav-link text-white" href="#About">About</a>
-                <a class="nav-link text-white" href="#Skills">Skills</a>
-                <a class="nav-link text-white" href="#Contact">Contact</a>
-            </div>
-        </div>
-    </nav>
+<div id="iv"><button id="sk">Skip</button><div id="is"></div></div>
 
-    <header class="hero-section">
-        <div class="container" data-aos="fade-up">
-            <img src="assets/image/aaa.jpg" class="profile-img" alt="M Daffa">
-            <h1 class="fw-bold">M DAFFA DANRA PUTRA</h1>
-            <p class="text-accent text-uppercase" style="letter-spacing: 4px;">Network Engineering & IT Specialist</p>
-        </div>
-    </header>
+<nav><div class="w">
+<a class="br" href="#home">Shiyou</a>
+<a class="nl" href="#about">About</a><a class="nl" href="#skills">Skills</a><a class="nl" id="nc" href="#certs" hidden>Certificates</a><a class="nl" href="#work">Work</a><a class="nl" href="#faq">FAQ</a>
+<button class="ib" id="th" aria-label="Ganti tema"><svg class="i su"><use href="#i-sun"/></svg><svg class="i mo"><use href="#i-moon"/></svg></button>
+<a class="btn" href="#contact">Contact</a>
+</div></nav>
 
-    <section id="About" class="section-padding bg-dark-lighter">
-        <div class="container">
-            <div class="row align-items-center">
-                <div class="col-lg-6 mb-5 mb-lg-0" data-aos="fade-right">
-                    <h2 class="section-title">About Me</h2>
-                    <p class="fs-5">IT graduate from SMKN 1 Cianjur specializing in Network Engineering (TJKT).
-                       I have practical experience in technical support and infrastructure.
-                      </p>
-                    <div class="mt-4">
-                        <div class="edu-item"><span>SDN KEBONJATI SUKABUMI</span> <span class="badge bg-info">2014-2020</span></div>
-                        <div class="edu-item"><span>SMPN 1 CIANJUR</span> <span class="badge bg-info">2020-2023</span></div>
-                        <div class="edu-item"><span>SMKN 1 CIANJUR</span> <span class="badge bg-info">2023-2026</span></div>
-                        <div class="edu-item"><span>UNIVERSITY(SOON)</span> <span class="badge bg-info">--</span></div>
-                    </div>
-                </div>
-                <div class="col-lg-5 offset-lg-1" data-aos="fade-left">
-                    <div class="grad-card">
-                        <div class="grad-img-container" data-bs-toggle="modal" data-bs-target="#galleryModal">
-                            <img src="assets/image/LX3_0777_11zon (1).jpg" alt="Graduation">
-                            <div class="grad-overlay">
-                                <i class="fas fa-search-plus fa-3x mb-2 text-white"></i>
-                                <span class="fw-bold text-white">LIHAT GALERI</span>
-                            </div>
-                        </div>
-                        <div class="p-3 text-center">
-                            <h5 class="m-0 fw-bold">Graduation Day</h5>
-                            <small class="text-accent">Class of 2026</small>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+<section id="home"><div class="w hg">
+<div>
+<span class="chip">Cianjur, West Java · Class of 2026</span>
+<h1>M Daffa<br>Danra Putra</h1>
+<p class="rl">Network Engineering &amp; IT Specialist</p>
+<p class="hp">Lulusan SMKN 1 Cianjur jurusan TJKT dengan pengalaman praktik di infrastruktur jaringan, hardware, dan sistem operasi, serta belajar video editing &amp; desain produk.</p>
+<a class="btn" href="#work">View My Work <svg class="i"><use href="#i-arrow"/></svg></a>
+<a class="btn g" href="#contact">Get In Touch</a>
+</div>
+<div class="ph"><img src="assets/image/aaa.jpg" alt="M Daffa Danra Putra"></div>
+</div></section>
 
-    <section id="Skills" class="section-padding">
-        <div class="container">
-            <h2 class="section-title text-center" data-aos="fade-up">Technical Expertise</h2>
-            <div class="row g-4 mt-2">
-                <!-- Infrastructure Card -->
-                <div class="col-md-3" data-aos="fade-up" data-aos-delay="100">
-                    <div class="skill-card" data-bs-toggle="modal" data-bs-target="#modalInfrastructure" role="button">
-                        <div>
-                            <i class="fas fa-network-wired skill-icon"></i>
-                            <h5>Infrastructure</h5>
-                            <p class="small text-muted mb-0">Splicing Fiber Optic, pasang ODP, dan setting jaringan dasar.</p>
-                        </div>
-                        <div>
-                            <span class="skill-btn">
-                                <i class="fas fa-folder-open"></i> Lihat Kegiatan <i class="fas fa-arrow-right"></i>
-                            </span>
-                        </div>
-                    </div>
-                </div>
+<section id="about"><div class="w ab">
+<div class="rv">
+<span class="ey">About</span><h2>Who is Daffa</h2>
+<p>IT graduate from SMKN 1 Cianjur specializing in Network Engineering (TJKT). I have practical experience in technical support and infrastructure.</p>
+<div class="st"><div class="c"><b>2026</b><small>Lulus SMKN 1 Cianjur</small></div><div class="c"><b>4</b><small>Bidang keahlian</small></div><div class="c"><b>3</b><small>Desain kemasan produk</small></div></div>
+<div class="ed c"><span>SDN Kebonjati Sukabumi</span><span>2014–2020</span></div>
+<div class="ed c"><span>SMPN 1 Cianjur</span><span>2020–2023</span></div>
+<div class="ed c"><span>SMKN 1 Cianjur</span><span>2023–2026</span></div>
+<div class="ed c"><span>University (soon)</span><span>--</span></div>
+</div>
+<div class="t c rv gcard" data-gal role="button" tabindex="0" aria-label="Graduation Day Galeri">
+<div class="gtrack" id="gt"></div>
+<div class="gdots" id="gd"></div>
+<button class="gnav prev" type="button" aria-label="Foto sebelumnya">‹</button>
+<button class="gnav next" type="button" aria-label="Foto berikutnya">›</button>
+<span class="cp">Graduation Day<small>Class of 2026 · Lihat galeri</small></span>
+</div>
+</div></section>
 
-                <!-- Hardware Card -->
-                <div class="col-md-3" data-aos="fade-up" data-aos-delay="200">
-                    <div class="skill-card" data-bs-toggle="modal" data-bs-target="#modalHardware" role="button">
-                        <div>
-                            <i class="fas fa-tools skill-icon"></i>
-                            <h5>Hardware</h5>
-                            <p class="small text-muted mb-0">Rakit PC, bersihin part, cek komponen rusak, dan upgrade SSD.</p>
-                        </div>
-                        <div>
-                            <span class="skill-btn">
-                                <i class="fas fa-folder-open"></i> Lihat Kegiatan <i class="fas fa-arrow-right"></i>
-                            </span>
-                        </div>
-                    </div>
-                </div>
+<section id="skills"><div class="w">
+<div class="rv"><span class="ey">Skills &amp; Tools</span><h2>Technical Expertise</h2></div>
+<div class="sk rv">
+<button class="sc c" data-k="net"><svg class="i"><use href="#i-net"/></svg><h3>Infrastructure</h3><p>Splicing fiber optic, pasang ODP, dan setting jaringan dasar.</p><em>Lihat Kegiatan →</em></button>
+<button class="sc c" data-k="hw"><svg class="i"><use href="#i-hw"/></svg><h3>Hardware</h3><p>Rakit PC, bersihin part, cek komponen rusak, dan upgrade SSD.</p><em>Lihat Kegiatan →</em></button>
+<button class="sc c" data-k="sys"><svg class="i"><use href="#i-sv"/></svg><h3>Systems</h3><p>Install ulang Windows/Linux dan belajar konfigurasi server dasar.</p><em>Lihat Kegiatan →</em></button>
+<button class="sc c" data-k="cre"><svg class="i"><use href="#i-pl"/></svg><h3>Creative</h3><p>Video editing &amp; desain produk.</p><em>Lihat Karya →</em></button>
+</div>
+<div class="tl rv"><span class="c">Fiber Optic</span><span class="c">MikroTik</span><span class="c">Cisco Packet Tracer</span><span class="c">VirtualBox</span><span class="c">Ubuntu</span><span class="c">Windows 10/11</span><span class="c">Apache</span><span class="c">Premiere Pro</span><span class="c">CapCut</span><span class="c">Canva</span></div>
+</div></section>
 
-                <!-- Systems Card -->
-                <div class="col-md-3" data-aos="fade-up" data-aos-delay="300">
-                    <div class="skill-card" data-bs-toggle="modal" data-bs-target="#modalSystems" role="button">
-                        <div>
-                            <i class="fas fa-server skill-icon"></i>
-                            <h5>Systems</h5>
-                            <p class="small text-muted mb-0">Install ulang Windows/Linux dan belajar konfigurasi server dasar.</p>
-                        </div>
-                        <div>
-                            <span class="skill-btn">
-                                <i class="fas fa-folder-open"></i> Lihat Kegiatan <i class="fas fa-arrow-right"></i>
-                            </span>
-                        </div>
-                    </div>
-                </div>
+<section id="certs" hidden><div class="w">
+<div class="rv"><span class="ey">Achievements</span><h2>Certificates</h2></div>
+<div class="gr rv" id="cg"></div>
+</div></section>
 
-                <!-- Creative Card -->
-                <div class="col-md-3" data-aos="fade-up" data-aos-delay="400">
-                    <div class="skill-card" data-bs-toggle="modal" data-bs-target="#modalCreative" role="button">
-                        <div>
-                            <i class="fas fa-palette skill-icon"></i>
-                            <h5>Creative</h5>
-                            <p class="small text-muted mb-0">Video editing & Desain Produk.</p>
-                        </div>
-                        <div>
-                            <span class="skill-btn">
-                                <i class="fas fa-folder-open"></i> Lihat Karya <i class="fas fa-arrow-right"></i>
-                            </span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+<section id="work"><div class="w">
+<div class="rv"><span class="ey">Portfolio</span><h2>Selected Work</h2></div>
+<div class="gr rv">
+<button class="t c pk" data-img="packaging-cheese-bite.jpg" data-t="Cheese Bite"><img src="assets/image/packaging-cheese-bite.jpg" alt="Packaging Cheese Bite" loading="lazy"><span class="cp">Cheese Bite<small>Packaging Snack</small></span></button>
+<button class="t c pk" data-img="packaging-batagor-kuah.jpg" data-t="Batagor Kuah"><img src="assets/image/packaging-batagor-kuah.jpg" alt="Packaging Batagor Kuah" loading="lazy"><span class="cp">Batagor Kuah<small>Packaging Snack</small></span></button>
+<button class="t c pk" data-img="packaging-krenies.jpg" data-t="Krenies"><img src="assets/image/packaging-krenies.jpg" alt="Packaging Krenies" loading="lazy"><span class="cp">Krenies<small>Packaging Snack</small></span></button>
+<a class="t c tt" href="https://www.tiktok.com/@yut400c" target="_blank" rel="noopener"><svg class="i"><use href="#i-tt"/></svg><h3>Video Edits</h3><small>@yut400c di TikTok</small></a>
+<button class="t c tt" data-k="cre"><svg class="i"><use href="#i-pl"/></svg><h3>Creative Progress</h3><small>Belajar Premiere Pro · 60%</small></button>
+</div>
+</div></section>
 
-    <footer id="Contact" class="section-padding bg-dark-lighter text-center">
-        <div class="container">
-            <h2 class="section-title" data-aos="fade-up">Connect With Me</h2>
-            <div class="mb-5" data-aos="zoom-in">
-                <a href="assets/image/Cv M Daffa Danra Putra.pdf" class="btn-cv" target="_blank">
-                    <i class="fas fa-file-pdf"></i> DOWNLOAD CV
-                </a>
-            </div>
-            <div class="d-flex justify-content-center" data-aos="fade-up">
-                <a href="https://instagram.com/daffaaafnyaadadua/" target="_blank" class="sosmed-link" title="Instagram"><i class="fab fa-instagram"></i></a>
-                <a href="https://www.tiktok.com/@yut400c" target="_blank" class="sosmed-link" title="TikTok"><i class="fab fa-tiktok"></i></a>
-                <a href="mailto:daffadanra@gmail.com" class="sosmed-link" title="Email"><i class="fas fa-envelope"></i></a>
-                <a href="https://github.com/DaffaDanra" target="_blank" class="sosmed-link" title="GitHub"><i class="fab fa-github"></i></a>
-            </div>
-            <p class="mt-5 text-muted small">© 2026 M DAFFA | Cianjur, West Java</p>
-        </div>
-    </footer>
+<section id="faq"><div class="w">
+<div class="rv"><span class="ey">FAQ</span><h2>Good to Know</h2></div>
+<div class="rv">
+<details class="c"><summary>Apa fokus keahlianmu?</summary><p>Network Engineering (TJKT): fiber optic, MikroTik, sistem operasi, dan hardware. Di luar itu aku juga belajar video editing dan desain produk.</p></details>
+<details class="c"><summary>Lulusan mana?</summary><p>SMKN 1 Cianjur jurusan TJKT, angkatan 2026. Rencana berikutnya melanjutkan ke universitas.</p></details>
+<details class="c"><summary>Berdomisili di mana?</summary><p>Cianjur, West Java.</p></details>
+<details class="c"><summary>Bagaimana cara menghubungi?</summary><p>Lewat email, Instagram, atau TikTok di bagian Contact di bawah. CV juga bisa diunduh di sana.</p></details>
+</div>
+</div></section>
 
-    <!-- Modal Galeri Graduation -->
-    <div class="modal fade" id="galleryModal" tabindex="-1" aria-hidden="true">
-        <div class="modal-dialog modal-lg modal-dialog-centered">
-            <div class="modal-content">
-                <div class="modal-header border-0">
-                    <h5 class="modal-title text-accent fw-bold">Graduation Memories</h5>
-                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
-                </div>
-                <div class="modal-body p-4">
-                    <div class="row g-3">
-                        <div class="col-6 col-md-4"><img src="assets/image/LX3_1101_11zon (1).jpg" class="img-fluid rounded border border-secondary" alt="kenangan"></div>
-                        <div class="col-6 col-md-4"><img src="assets/image/LX3_1582_11zon (1).jpg" class="img-fluid rounded border border-secondary" alt="kenangan"></div>
-                        <div class="col-6 col-md-4"><img src="assets/image/motion_photo_764213091454245365.jpg" class="img-fluid rounded border border-secondary" alt="kenangan"></div>
-                        <div class="col-6 col-md-4"><img src="assets/image/motion_photo_8475239414623709614.jpg" class="img-fluid rounded border border-secondary" alt="kenangan"></div>
-                        <div class="col-6 col-md-4"><img src="assets/image/LX3_0685_11zon (1).jpg" class="img-fluid rounded border border-secondary" alt="kenangan"></div> 
-                        <div class="col-12 text-center mt-3">
-                            <a href="https://drive.google.com/drive/folders/1ziBLNwfQoxK8x5n7JJI3MJNe35dRLwCn?usp=sharing" class="text-accent small" target="_blank">Lihat Di google Drive</a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
+<footer id="contact"><section><div class="w rv">
+<span class="ey">Contact</span><h2>Connect With Me</h2>
+<a class="btn" href="assets/image/CV%20M%20Daffa%20Danra%20Putra%20(2).pdf" target="_blank" rel="noopener"><svg class="i"><use href="#i-dl"/></svg> Download CV</a>
+<div class="so">
+<a href="https://instagram.com/daffaaafnyaadadua/" target="_blank" rel="noopener" aria-label="Instagram"><svg class="i"><use href="#i-ig"/></svg></a>
+<a href="https://www.tiktok.com/@yut400c" target="_blank" rel="noopener" aria-label="TikTok"><svg class="i"><use href="#i-tt"/></svg></a>
+<a href="mailto:daffadanra@gmail.com" aria-label="Email"><svg class="i"><use href="#i-mail"/></svg></a>
+<a href="https://github.com/DaffaDanra" target="_blank" rel="noopener" aria-label="GitHub"><svg class="i"><use href="#i-gh"/></svg></a>
+</div>
+<small>© 2026 M Daffa | Cianjur, West Java</small>
+</div></section></footer>
 
-    <!-- ==========================================
-         MODAL 1: INFRASTRUCTURE PROJECTS
-         ========================================== -->
-    <div class="modal fade project-modal" id="modalInfrastructure" tabindex="-1" aria-hidden="true">
-        <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
-            <div class="modal-content">
-                <div class="modal-header border-bottom border-secondary border-opacity-25 pb-3">
-                    <div>
-                        <h4 class="modal-title text-accent fw-bold mb-1">
-                            <i class="fas fa-network-wired me-2"></i> Infrastructure & Jaringan
-                        </h4>
-                        <small class="text-muted">Praktek Fiber Optic, ODP, dan Jaringan di Sekolah</small>
-                    </div>
-                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
-                </div>
-                <div class="modal-body p-4">
-                    <div class="project-section-title">
-                        <i class="fas fa-check-circle text-accent"></i> Pengalaman & Praktek Selesai
-                    </div>
+<dialog id="m"><div class="mh"><h3 id="mt"></h3><button class="ib" id="mx" aria-label="Tutup">✕</button></div><div id="mb"></div></dialog>
 
-                    <div class="project-box">
-                        <div class="d-flex justify-content-between align-items-center mb-2 flex-wrap gap-2">
-                            <h5 class="m-0 text-white fw-bold">Splicing Fiber Optic & Pasang ODP</h5>
-                            <span class="badge bg-info bg-opacity-25 text-info border border-info">Selesai</span>
-                        </div>
-                        <p class="text-muted small mb-3">
-                            Praktek menyambung core kabel Fiber Optic menggunakan fusion splicer, mengukur redaman sinyal dengan OPM, dan pemasangan kabel drop core ke kotak ODP di sekolah.
-                        </p>
-                        <div>
-                            <span class="badge-tech"><i class="fas fa-bolt text-accent me-1"></i> Fiber Optic</span>
-                            <span class="badge-tech"><i class="fas fa-wrench text-accent me-1"></i> Fusion Splicer</span>
-                            <span class="badge-tech"><i class="fas fa-tachometer-alt text-accent me-1"></i> OPM</span>
-                            <span class="badge-tech"><i class="fas fa-box text-accent me-1"></i> Kotak ODP</span>
-                        </div>
-                    </div>
+<script>
+const H=document.documentElement,$=s=>document.querySelector(s),L='assets/image/',P=f=>L+encodeURIComponent(f);
+H.classList.add('js');
+let th;try{th=localStorage.getItem('th')}catch(e){}
+H.dataset.theme=th||'dark';
+$('#th').onclick=()=>{
+const t=$('#th'),r=t.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;
+const rad=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+const n=H.dataset.theme=='dark'?'light':'dark';
+const sw=()=>{H.dataset.theme=n;try{localStorage.setItem('th',n)}catch(e){};t.classList.remove('spin');void t.offsetWidth;t.classList.add('spin')};
+if(document.startViewTransition&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+const vt=document.startViewTransition(sw);
+vt.ready.then(()=>H.animate({clipPath:[`circle(0px at ${x}px ${y}px)`,`circle(${rad}px at ${x}px ${y}px)`]},{duration:650,easing:'cubic-bezier(.22,1,.36,1)',pseudoElement:'::view-transition-new(root)'}));
+}else{sw()}
+};
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}));
+document.querySelectorAll('.rv').forEach(e=>io.observe(e));
 
-                    <div class="project-box">
-                        <div class="d-flex justify-content-between align-items-center mb-2 flex-wrap gap-2">
-                            <h5 class="m-0 text-white fw-bold">Setting Hotspot & Bagi Bandwidth MikroTik</h5>
-                            <span class="badge bg-info bg-opacity-25 text-info border border-info">Selesai</span>
-                        </div>
-                        <p class="text-muted small mb-3">
-                            Setting router MikroTik untuk jaringan login hotspot voucher dan mengatur pembagian kecepatan internet (bandwidth) di lab komputer sekolah.
-                        </p>
-                        <div>
-                            <span class="badge-tech">MikroTik</span>
-                            <span class="badge-tech">Hotspot Voucher</span>
-                            <span class="badge-tech">Queue Simple</span>
-                        </div>
-                    </div>
+document.addEventListener('pointerdown',e=>{
+const el=e.target.closest('.btn,.ib,.sc,.t,.so a,#sk');if(!el)return;
+const r=el.getBoundingClientRect(),s=document.createElement('span'),d=Math.max(r.width,r.height);
+s.className='rp';s.style.cssText=`width:${d}px;height:${d}px;left:${e.clientX-r.left-d/2}px;top:${e.clientY-r.top-d/2}px`;
+el.appendChild(s);setTimeout(()=>s.remove(),600);
+});
 
-                    <div class="project-box">
-                        <div class="d-flex justify-content-between align-items-center mb-2 flex-wrap gap-2">
-                            <h5 class="m-0 text-white fw-bold">Simulasi Jaringan di Cisco Packet Tracer</h5>
-                            <span class="badge bg-info bg-opacity-25 text-info border border-info">Selesai</span>
-                        </div>
-                        <p class="text-muted small mb-3">
-                            Membuat simulasi sambungan beberapa PC, switch, dan router untuk belajar alur pengiriman data dan konfigurasi IP Address dasar.
-                        </p>
-                        <div>
-                            <span class="badge-tech">Cisco Packet Tracer</span>
-                            <span class="badge-tech">IP Address</span>
-                            <span class="badge-tech">Switch & Router</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
+const D={
+net:['Infrastructure & Jaringan',[['Splicing Fiber Optic & Pasang ODP','Menyambung core fiber optic dengan fusion splicer, mengukur redaman dengan OPM, dan memasang kabel drop core ke kotak ODP di sekolah.','Fiber Optic · Fusion Splicer · OPM · ODP'],['Setting Hotspot & Bagi Bandwidth MikroTik','Setting router MikroTik untuk hotspot voucher dan pembagian bandwidth di lab komputer sekolah.','MikroTik · Hotspot Voucher · Queue Simple'],['Simulasi Jaringan di Cisco Packet Tracer','Simulasi PC, switch, dan router untuk belajar alur data dan konfigurasi IP Address dasar.','Cisco Packet Tracer · IP Address']]],
+hw:['Hardware & Komputer',[['Rakit & Rapihin PC','Bongkar pasang part, merapikan kabel agar aliran udara lancar, dan mengganti thermal paste.','Rakit PC · Manajemen Kabel · Thermal Paste'],['Bersihin & Troubleshooting PC Lab','Membersihkan debu, membersihkan pin RAM saat layar blank, dan memeriksa power supply bermasalah.','Cek RAM · Cek PSU'],['Upgrade SSD & Install Ulang Windows','Ganti harddisk ke SSD, partisi drive, pasang driver, dan install aplikasi harian.','SSD · Windows · Driver']]],
+sys:['Sistem Operasi & Server Dasar',[['Terminal Linux & Virtual Machine','Belajar perintah dasar Ubuntu/Debian dan install OS di VirtualBox untuk latihan.','Ubuntu · Terminal · VirtualBox'],['Install Ulang PC Lab','Membuat flashdisk bootable untuk install Windows 10/11 dan Linux di komputer lab sekolah.','Bootable Flashdisk · Windows 10/11 · Ubuntu'],['Web Server Lokal Sederhana','Memasang Apache di Linux untuk menampilkan file HTML di jaringan lokal.','Apache · Localhost']]],
+cre:['Creative & Video Edits',[['Premiere Pro (sedang dipelajari)','Belajar cutting, transisi, color grading, dan sinkronisasi audio. Progress 60%.','Premiere Pro · CapCut',1],['Akun TikTok @yut400c','Kumpulan hasil editan: transisi, beat sync, dan cuplikan kegiatan.','CapCut · Hasil Editan'],['Desain Produk','Desain kemasan snack (Cheese Bite, Batagor Kuah, Krenies) dengan Canva.','Canva · Packaging']]]
+};
+const G=['LX3_0777_11zon (1).jpg','LX3_1101_11zon (1).jpg','LX3_1582_11zon (1).jpg','motion_photo_764213091454245365.jpg','motion_photo_8475239414623709614.jpg','LX3_0685_11zon (1).jpg'];
+const R=r=>`<div class="pb c"><h4>${r[0]}</h4><p>${r[1]}</p><small>${r[2]}</small>${r[3]?'<div class="bar"><i></i></div>':''}</div>`;
+const M=$('#m'),op=(t,h)=>{$('#mt').textContent=t;$('#mb').innerHTML=h;M.showModal()};
+$('#mx').onclick=()=>M.close();M.onclick=e=>{if(e.target==M)M.close()};
+document.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{const d=D[b.dataset.k];op(d[0],d[1].map(R).join(''))});
+document.querySelectorAll('[data-img]').forEach(b=>b.onclick=()=>op(b.dataset.t,`<img src="${L+b.dataset.img}" alt="${b.dataset.t}">`));
+const gt=$('#gt'),gd=$('#gd'),gc=$('[data-gal]');
+gt.innerHTML=G.map(f=>`<img src="${P(f)}" alt="Graduation Day" loading="lazy">`).join('');
+gd.innerHTML=G.map((_,idx)=>`<i data-i="${idx}"></i>`).join('');
+let gi=0,gTimer;
+const setG=idx=>{gi=(idx+G.length)%G.length;gt.style.transform=`translateX(-${gi*100}%)`;gd.querySelectorAll('i').forEach((d,k)=>d.classList.toggle('on',k==gi))};
+setG(0);
+const startG=()=>{clearInterval(gTimer);gTimer=setInterval(()=>setG(gi+1),3200)};
+startG();
+gc.onmouseenter=()=>clearInterval(gTimer);gc.onmouseleave=startG;
+gc.querySelector('.prev').onclick=e=>{e.stopPropagation();setG(gi-1)};
+gc.querySelector('.next').onclick=e=>{e.stopPropagation();setG(gi+1)};
+gd.onclick=e=>{if(e.target.dataset.i){e.stopPropagation();setG(+e.target.dataset.i)}};
+const openGal=(start=gi)=>{
+let mi=start;
+op('Graduation Memories',`<div class="msw"><div class="gtrack" id="mtk">${G.map(f=>`<img src="${P(f)}" alt="Graduation" style="object-fit:contain;background:#000">`).join('')}</div><button class="gnav prev" type="button" id="mp">‹</button><button class="gnav next" type="button" id="mn">›</button></div><div class="mth" id="mth">${G.map((f,k)=>`<img src="${P(f)}" data-i="${k}" alt="Thumb">`).join('')}</div><p style="text-align:center"><a class="ey" href="https://drive.google.com/drive/folders/1ziBLNwfQoxK8x5n7JJI3MJNe35dRLwCn?usp=sharing" target="_blank" rel="noopener">Lihat di Google Drive</a></p>`);
+const setM=idx=>{mi=(idx+G.length)%G.length;$('#mtk').style.transform=`translateX(-${mi*100}%)`;$('#mth').querySelectorAll('img').forEach((t,k)=>t.classList.toggle('on',k==mi))};
+setM(mi);
+$('#mp').onclick=()=>setM(mi-1);$('#mn').onclick=()=>setM(mi+1);
+$('#mth').onclick=e=>{if(e.target.dataset.i)setM(+e.target.dataset.i)};
+};
+gc.onclick=()=>openGal(gi);
 
-    <!-- ==========================================
-         MODAL 2: HARDWARE PROJECTS
-         ========================================== -->
-    <div class="modal fade project-modal" id="modalHardware" tabindex="-1" aria-hidden="true">
-        <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
-            <div class="modal-content">
-                <div class="modal-header border-bottom border-secondary border-opacity-25 pb-3">
-                    <div>
-                        <h4 class="modal-title text-accent fw-bold mb-1">
-                            <i class="fas fa-tools me-2"></i> Hardware & Komputer
-                        </h4>
-                        <small class="text-muted">Rakit PC, Perawatan & Cek Kerusakan Komponen</small>
-                    </div>
-                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
-                </div>
-                <div class="modal-body p-4">
-                    <div class="project-section-title">
-                        <i class="fas fa-check-circle text-accent"></i> Pengalaman & Praktek Selesai
-                    </div>
+const C=[
+['Coding Camp: Intro to Software Engineering','RevoU · Mei 2026','sertifikat-coding-camp-revou.png'],
+];
+$('#certs').hidden=false;$('#nc').hidden=false;
+if(C.length){C.forEach(c=>{const f=P(c[2]),pdf=/\.pdf$/i.test(c[2]),e=document.createElement('button');e.className='t c ce'+(pdf?' tt':'');
+if(pdf){e.innerHTML=`<svg class="i"><use href="#i-dl"/></svg><h3>${c[0]}</h3><small>${c[1]}</small>`;e.onclick=()=>op(c[0],`<iframe src="${f}" style="width:100%;height:65vh;border:0;border-radius:12px;background:#fff"></iframe><p style="text-align:center;margin-top:12px"><a class="btn" href="${f}" target="_blank" rel="noopener">Buka / Download PDF</a></p>`)}
+else{e.innerHTML=`<img src="${f}" alt="${c[0]}" loading="lazy"><span class="cp">${c[0]}<small>${c[1]}</small></span>`;e.onclick=()=>op(c[0],`<img src="${f}" alt="${c[0]}">`)}
+$('#cg').appendChild(e)});for(let k=0;k<3;k++){const s=document.createElement('div');s.className='t c ce cs';s.textContent='Coming Soon';$('#cg').appendChild(s)}}
+else{$('#cg').innerHTML=`<button class="t c ce tt" onclick="op('Coding Camp Certificate','<p style=color:var(--mu)>Taruh file sertifikat (.jpg / .png / .pdf) di folder <b>assets/image/</b> lalu masukkan namanya ke daftar <b>C</b> di index.html, atau kirim filenya ke chat.</p>')"><svg class="i"><use href="#i-dl"/></svg><h3>Coding Camp Certificate</h3><small>Space siap diisi</small></button>`}
+const goSec=id=>{
+const sec=$(id);if(!sec)return;
+document.querySelectorAll('.nl').forEach(l=>l.classList.toggle('act',l.getAttribute('href')==id));
+window.scrollTo({top:sec.getBoundingClientRect().top+window.scrollY-20,behavior:'instant'});
+sec.querySelectorAll('.rv').forEach(r=>r.classList.add('in'));
+const w=$(id+' .w');if(!w)return;
+w.classList.remove('sl');void w.offsetWidth;w.classList.add('sl');
+history.replaceState(null,'',id);
+};
+document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const id=a.getAttribute('href');if(id.length>1){e.preventDefault();goSec(id)}}));
 
-                    <div class="project-box">
-                        <div class="d-flex justify-content-between align-items-center mb-2 flex-wrap gap-2">
-                            <h5 class="m-0 text-white fw-bold">Rakit & Rapihin PC Pribadi / Temen</h5>
-                            <span class="badge bg-info bg-opacity-25 text-info border border-info">Selesai</span>
-                        </div>
-                        <p class="text-muted small mb-3">
-                            Bongkar pasang part PC, menata kabel di dalam casing agar rapi dan aliran udara lancar, serta mengganti thermal paste agar suhu prosesor tetap adem.
-                        </p>
-                        <div>
-                            <span class="badge-tech">Rakit PC</span>
-                            <span class="badge-tech">Manajemen Kabel</span>
-                            <span class="badge-tech">Ganti Thermal Paste</span>
-                        </div>
-                    </div>
-
-                    <div class="project-box">
-                        <div class="d-flex justify-content-between align-items-center mb-2 flex-wrap gap-2">
-                            <h5 class="m-0 text-white fw-bold">Bersihin & Troubleshooting PC Lab</h5>
-                            <span class="badge bg-info bg-opacity-25 text-info border border-info">Selesai</span>
-                        </div>
-                        <p class="text-muted small mb-3">
-                            Membersihkan debu PC lab sekolah, cabut-pasang dan membersihkan pin RAM saat layar blank (no display), dan memeriksa power supply yang bermasalah.
-                        </p>
-                        <div>
-                            <span class="badge-tech">Cek RAM</span>
-                            <span class="badge-tech">Bersihin Debu</span>
-                            <span class="badge-tech">Cek PSU</span>
-                        </div>
-                    </div>
-
-                    <div class="project-box">
-                        <div class="d-flex justify-content-between align-items-center mb-2 flex-wrap gap-2">
-                            <h5 class="m-0 text-white fw-bold">Upgrade SSD & Install Ulang Windows</h5>
-                            <span class="badge bg-info bg-opacity-25 text-info border border-info">Selesai</span>
-                        </div>
-                        <p class="text-muted small mb-3">
-                            Mengganti harddisk lama ke SSD agar loading PC jauh lebih cepat, partisi drive, pemasangan driver, dan instalasi aplikasi harian.
-                        </p>
-                        <div>
-                            <span class="badge-tech">Pasang SSD</span>
-                            <span class="badge-tech">Install Ulang Windows</span>
-                            <span class="badge-tech">Install Driver</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- ==========================================
-         MODAL 3: SYSTEMS PROJECTS
-         ========================================== -->
-    <div class="modal fade project-modal" id="modalSystems" tabindex="-1" aria-hidden="true">
-        <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
-            <div class="modal-content">
-                <div class="modal-header border-bottom border-secondary border-opacity-25 pb-3">
-                    <div>
-                        <h4 class="modal-title text-accent fw-bold mb-1">
-                            <i class="fas fa-server me-2"></i> Sistem Operasi & Server Dasar
-                        </h4>
-                        <small class="text-muted">Install OS Windows/Linux & Belajar Server</small>
-                    </div>
-                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
-                </div>
-                <div class="modal-body p-4">
-                    <div class="project-section-title">
-                        <i class="fas fa-check-circle text-accent"></i> Pengalaman & Praktek Selesai
-                    </div>
-
-                    <div class="project-box">
-                        <div class="d-flex justify-content-between align-items-center mb-2 flex-wrap gap-2">
-                            <h5 class="m-0 text-white fw-bold">Eksplorasi Terminal Linux & Virtual Machine</h5>
-                            <span class="badge bg-info bg-opacity-25 text-info border border-info">Selesai</span>
-                        </div>
-                        <p class="text-muted small mb-3">
-                            Mempelajari perintah dasar di terminal Linux (Ubuntu/Debian) dan menginstal sistem operasi di dalam VirtualBox untuk latihan tanpa mengganggu sistem utama.
-                        </p>
-                        <div>
-                            <span class="badge-tech">Linux Ubuntu</span>
-                            <span class="badge-tech">Perintah Terminal</span>
-                            <span class="badge-tech">VirtualBox</span>
-                        </div>
-                    </div>
-
-                    <div class="project-box">
-                        <div class="d-flex justify-content-between align-items-center mb-2 flex-wrap gap-2">
-                            <h5 class="m-0 text-white fw-bold">Install Ulang PC Lab (Windows & Linux)</h5>
-                            <span class="badge bg-info bg-opacity-25 text-info border border-info">Selesai</span>
-                        </div>
-                        <p class="text-muted small mb-3">
-                            Membuat flashdisk installer (bootable) untuk instalasi sistem operasi Windows 10/11 dan distro Linux pada komputer lab sekolah.
-                        </p>
-                        <div>
-                            <span class="badge-tech">Bootable Flashdisk</span>
-                            <span class="badge-tech">Windows 10/11</span>
-                            <span class="badge-tech">Ubuntu</span>
-                        </div>
-                    </div>
-
-                    <div class="project-box">
-                        <div class="d-flex justify-content-between align-items-center mb-2 flex-wrap gap-2">
-                            <h5 class="m-0 text-white fw-bold">Coba Bikin Web Server Lokal Sederhana</h5>
-                            <span class="badge bg-info bg-opacity-25 text-info border border-info">Selesai</span>
-                        </div>
-                        <p class="text-muted small mb-3">
-                            Latihan memasang web server Apache di Linux untuk menampilkan file HTML di jaringan lokal agar dapat diakses melalui perangkat lain dalam satu jaringan.
-                        </p>
-                        <div>
-                            <span class="badge-tech">Apache</span>
-                            <span class="badge-tech">Localhost</span>
-                            <span class="badge-tech">HTML Testing</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- ==========================================
-         MODAL 4: CREATIVE (VIDEO EDITING, TIKTOK & CANVA)
-         ========================================== -->
-    <div class="modal fade project-modal" id="modalCreative" tabindex="-1" aria-hidden="true">
-        <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
-            <div class="modal-content">
-                <div class="modal-header border-bottom border-secondary border-opacity-25 pb-3">
-                    <div>
-                        <h4 class="modal-title text-accent fw-bold mb-1">
-                            <i class="fas fa-palette me-2"></i> Creative & Video Edits
-                        </h4>
-                        <small class="text-muted">Koleksi editan video, project editing, dan desain produk</small>
-                    </div>
-                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
-                </div>
-                <div class="modal-body p-4">
-                    <!-- Status Sedang Dikerjakan -->
-                    <div class="project-section-title">
-                        <span class="pulse-dot me-1"></span> Progress Belajar & Editan Video
-                    </div>
-                    <div class="project-box in-progress">
-                        <div class="d-flex justify-content-between align-items-center mb-2 flex-wrap gap-2">
-                            <h5 class="m-0 text-white fw-bold">Premier Pro</h5>
-                            <span class="badge bg-success bg-opacity-25 text-success border border-success">
-                                <i class="fas fa-spinner fa-spin me-1"></i> Sedang Diedit
-                            </span>
-                        </div>
-                        <p class="text-muted small mb-3">
-                            Sedang Mempelajari teknik editing video di Adobe Premiere Pro, mulai dari cutting, transisi, color grading, hingga sinkronisasi audio dengan visual.
-                        </p>
-                        <div class="mb-3">
-                            <span class="badge-tech"><i class="fas fa-cut me-1"></i> Premiere Pro</span>
-                            <span class="badge-tech"><i class="fab fa-tiktok me-1"></i> TikTok</span>
-                        </div>
-                        <div>
-                            <div class="d-flex justify-content-between text-muted small mb-1">
-                                <span>Progress</span>
-                                <span class="text-success fw-bold">60%</span>
-                            </div>
-                            <div class="progress-custom">
-                                <div class="progress-bar" style="width: 60%"></div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Portofolio Utama: Akun TikTok -->
-                    <div class="project-section-title mt-4">
-                        <i class="fab fa-tiktok text-accent"></i> Akun TikTok & Portofolio Editan
-                    </div>
-
-                    <!-- Showcase Card Akun TikTok -->
-                    <div class="project-box border border-info border-opacity-25" style="background: rgba(56, 189, 248, 0.05);">
-                        <div class="d-flex justify-content-between align-items-center mb-2 flex-wrap gap-2">
-                            <div>
-                                <h5 class="m-0 text-white fw-bold">
-                                    <i class="fab fa-tiktok text-accent me-2"></i>Akun TikTok Aku
-                                </h5>
-                                <small class="text-accent">@yut400c</small>
-                            </div>
-                            <span class="badge bg-info bg-opacity-25 text-info border border-info">Portofolio Video</span>
-                        </div>
-                        <p class="text-muted small mb-3">
-                            Di sini tempat aku nge-share semua hasil editan video yang udah aku buat selama ini—mulai dari editan transisi, beat sync musik, cuplikan kegiatan santai, sampai video seru-seruan bareng temen. Langsung klik tombol di bawah buat liat video-videonya:
-                        </p>
-                        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
-                            <div>
-                                <span class="badge-tech">Hasil Editan</span>
-                                <span class="badge-tech">Video Musik</span>
-                                <span class="badge-tech">CapCut</span>
-                            </div>
-                            <!-- Link TikTok -->
-                            <a href="https://www.tiktok.com/@yut400c" target="_blank" class="btn-project-link">
-                                <i class="fab fa-tiktok"></i> Buka Akun TikTok Aku <i class="fas fa-external-link-alt ms-1"></i>
-                            </a>
-                        </div>
-                    </div>
-
-                    <!-- Product Design Showcase -->
-                    <div class="project-section-title mt-4">
-                        <i class="fas fa-cube text-accent"></i> Product Design
-                    </div>
-
-                    <div class="project-box">
-                        <div class="d-flex justify-content-between align-items-center mb-2 flex-wrap gap-2">
-                            <div>
-                                <h5 class="m-0 text-white fw-bold">Desain Produk</h5>
-                                <small class="text-muted">Koleksi karya desain produk visual</small>
-                            </div>
-                            <span class="badge bg-info bg-opacity-25 text-info border border-info">Galeri Desain</span>
-                        </div>
-                        <p class="text-muted small mb-3">
-                            Kumpulan hasil karya desain produk yang pernah aku buat:
-                        </p>
-
-                        <!-- Galeri Gambar Desain Produk (Mirip Galeri Graduation) -->
-                        <div class="row g-3">
-                            <!-- Produk 1: Cheese Bite -->
-                            <div class="col-6 col-md-4">
-                                <div class="product-gallery-item">
-                                    <img src="assets/image/packaging-cheese-bite.jpg" alt="Packaging Cheese Bite">
-                                    <div class="product-gallery-label">
-                                        <div class="fw-bold text-white small">Cheese Bite</div>
-                                        <small class="text-accent" style="font-size: 0.72rem;">Packaging Snack</small>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <!-- Produk 2: Batagor Kuah -->
-                            <div class="col-6 col-md-4">
-                                <div class="product-gallery-item">
-                                    <img src="assets/image/packaging-batagor-kuah.jpg" alt="Packaging Batagor Kuah">
-                                    <div class="product-gallery-label">
-                                        <div class="fw-bold text-white small">Batagor Kuah</div>
-                                        <small class="text-accent" style="font-size: 0.72rem;">Packaging Snack</small>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <!-- Produk 3: Krenies -->
-                            <div class="col-6 col-md-4">
-                                <div class="product-gallery-item">
-                                    <img src="assets/image/packaging-krenies.jpg" alt="Packaging Krenies">
-                                    <div class="product-gallery-label">
-                                        <div class="fw-bold text-white small">Krenies</div>
-                                        <small class="text-accent" style="font-size: 0.72rem;">Packaging Snack</small>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Tools yang Biasa Dipake -->
-                    <div class="project-box">
-                        <div class="d-flex justify-content-between align-items-center mb-2 flex-wrap gap-2">
-                            <h5 class="m-0 text-white fw-bold">Tools Andalan</h5>
-                            <span class="badge bg-secondary bg-opacity-25 text-muted border border-secondary">Software</span>
-                        </div>
-                        <p class="text-muted small mb-2">
-                            Aplikasi yang biasa aku pakai untuk video editing dan desain produk:
-                        </p>
-                        <div class="d-flex flex-wrap gap-2">
-                            <span class="badge-tech"><i class="fas fa-cube text-accent me-1"></i> Canva (Desain Produk)</span>
-                            <span class="badge-tech"><i class="fas fa-cut text-accent me-1"></i> CapCut PC (Video Editing)</span>
-                            <span class="badge-tech"><i class="fas fa-film text-accent me-1"></i> Premiere Pro (Advanced Editing)</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
-    <script>AOS.init({ duration: 800, once: true });</script>
+let seen;try{seen=sessionStorage.getItem('seen')}catch(e){}
+if(!seen&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+const B=document.body,S=$('#is');let i=0,T;
+const end=()=>{clearTimeout(T);B.classList.remove('intro');try{sessionStorage.setItem('seen',1)}catch(e){}};
+const st=['<div class="s">Looking for a<br><b>fresh IT talent?</b></div>','<div class="s">Who can <b>splice fiber</b>,<br>set up <b>MikroTik</b><br>&amp; rebuild a <b>PC</b>?</div>','<div class="orb"><i></i><i></i><i></i><span>Hello</span></div>',`<img class="av" src="${L}aaa.jpg" alt=""><div class="s">Hi, I’m <b>Daffa</b>!</div><p>Network Engineering &amp; IT Specialist</p><br><button class="btn" id="go">View My Work</button>`];
+const run=()=>{S.innerHTML=st[i];if(i==3){$('#go').onclick=()=>{end();goSec('#work')};return}i++;T=setTimeout(run,1800)};
+B.classList.add('intro');$('#sk').onclick=end;run();
+}
+</script>
 </body>
 </html>
